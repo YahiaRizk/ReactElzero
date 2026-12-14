@@ -1,8 +1,9 @@
-function CourseCard(props) {
+function CourseCard({ name, level = "beginner", price = 100 }) {
   return (
     <div>
-      <p>{props.name}</p>
-      <p>{props.description}</p>
+      <p>Course Name: {name}</p>
+      <p>Level: {level}</p>
+      <p>Price: {price}</p>
       <hr />
     </div>
   );
