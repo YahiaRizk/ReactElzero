@@ -1,4 +1,9 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
+  max-height: 100vh;
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -8,4 +13,11 @@ main {
   margin-inline: auto;
   padding: 40px 24px;
   flex: 1;
+  overflow: auto;
+}
+
+#root {
+  max-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
 }
