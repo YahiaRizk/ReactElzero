@@ -13,7 +13,7 @@ main {
   margin-inline: auto;
   padding: 40px 24px;
   flex: 1;
-  overflow: auto;
+  /* overflow: auto; */
 }
 
 #root {
