@@ -33,6 +33,11 @@
   color: white;
   background-color: #1e3a5f;
 }
+.site-nav a.active {
+  background-color: #2563eb;
+  color: white;
+}
+
 @media (max-width: 600px) {
   .site-header {
     flex-direction: column;

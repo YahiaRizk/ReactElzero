@@ -1,9 +1,12 @@
+import { NavLink } from "react-router";
+
 function Navbar() {
   return (
     <nav className="site-nav">
-      <a href="#home">Home</a>
-      <a href="#courses">Courses</a>
-      <a href="#about">About</a>
+      <NavLink to="/">Home</NavLink>
+      <NavLink to="/about">About</NavLink>
+      <NavLink to="/courses">Courses</NavLink>
+      <NavLink to="/register">Register</NavLink>
     </nav>
   );
 }
