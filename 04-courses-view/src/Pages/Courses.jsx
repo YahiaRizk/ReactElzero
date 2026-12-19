@@ -12,6 +12,10 @@ function Courses() {
   const [typeFilter, setTypeFilter] = useState("all");
   const [isSpecialFilter, setIsSpecialFilter] = useState(false);
 
+  // useEffect(() => {
+  //   document.title = search === "" ? "Courses" : `Searching For ${search}`;
+  // }, [search]);
+
   const filteredCourses = courses.filter((course) => {
     if (!course.title.toLowerCase().includes(search.toLowerCase()))
       return false;

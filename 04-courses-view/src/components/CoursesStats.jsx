@@ -1,5 +1,11 @@
+import { useEffect } from "react";
+
 function Stats({ courses }) {
   const totalCourses = courses.length;
+
+  useEffect(() => {
+    document.title = `Total ${totalCourses}`;
+  }, [totalCourses]);
 
   const freeCourses = courses.filter((course) => {
     return (course.price ?? 0) === 0;
