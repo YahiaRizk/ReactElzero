@@ -5,6 +5,7 @@ function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -13,13 +14,19 @@ function Login() {
       setError("Username and Password can't be empty.");
       return;
     }
+    setIsLoading(true);
     fetch("https://dummyjson.com/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
     })
-      .then((res) => res.json())
-      .then(console.log);
+      .then((res) => {
+        if (!res.ok) throw new Error("Faild To Login");
+        return res.json();
+      })
+      .then(console.log)
+      .catch((error) => setError(error.message))
+      .finally(() => setIsLoading(false));
   }
 
   return (
@@ -52,8 +59,8 @@ function Login() {
           />
         </div>
         {error && <p className="login-error">{error}</p>}
-        <button className="login-button" type="submit">
-          Login
+        <button className="login-button" type="submit" disabled={isLoading}>
+          {isLoading ? `Loging to ${username}...` : "Login"}
         </button>
       </form>
     </div>

@@ -93,6 +93,10 @@
   outline-offset: 4px;
 }
 
+.login-button:disabled {
+  background-color: #8e9aaf;
+}
+
 @media (max-width: 480px) {
   .login-page {
     padding: 16px 0;
