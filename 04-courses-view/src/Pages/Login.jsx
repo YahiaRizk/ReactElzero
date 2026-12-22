@@ -6,6 +6,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [loggedUser, setLoggedUser] = useState(null);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -24,9 +25,22 @@ function Login() {
         if (!res.ok) throw new Error("Faild To Login");
         return res.json();
       })
-      .then(console.log)
+      .then((data) => setLoggedUser(data))
       .catch((error) => setError(error.message))
       .finally(() => setIsLoading(false));
+  }
+
+  if (loggedUser) {
+    return (
+      <div className="login-page">
+        <div className="login-form">
+          <div className="login-heading">
+            <h1>Welcome Back {loggedUser.firstName}</h1>
+            <p>You have been logged in</p>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
