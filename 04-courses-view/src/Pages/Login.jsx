@@ -40,6 +40,14 @@ function Login() {
       .finally(() => setIsLoading(false));
   }
 
+  function logout() {
+    localStorage.removeItem("userData");
+    setUsername("");
+    setPassword("");
+    setError("");
+    setLoggedUser(null);
+  }
+
   if (loggedUser) {
     return (
       <div className="login-page">
@@ -48,6 +56,7 @@ function Login() {
             <h1>Welcome Back {loggedUser.firstName}</h1>
             <p>You have been logged in</p>
           </div>
+          <button onClick={logout}>Logout</button>
         </div>
       </div>
     );
