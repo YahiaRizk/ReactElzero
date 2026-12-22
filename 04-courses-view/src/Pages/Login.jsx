@@ -6,7 +6,10 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [loggedUser, setLoggedUser] = useState(null);
+  const [loggedUser, setLoggedUser] = useState(() => {
+    const savedUser = localStorage.getItem("userData");
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -25,7 +28,14 @@ function Login() {
         if (!res.ok) throw new Error("Faild To Login");
         return res.json();
       })
-      .then((data) => setLoggedUser(data))
+      .then((data) => {
+        const user = {
+          id: data.id,
+          firstName: data.firstName,
+        };
+        localStorage.setItem("userData", JSON.stringify(user));
+        setLoggedUser(user);
+      })
       .catch((error) => setError(error.message))
       .finally(() => setIsLoading(false));
   }
