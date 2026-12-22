@@ -1,8 +1,7 @@
-import { useContext } from "react";
-import AuthContext from "../context/AuthContext";
+import useAuth from "../components/hooks/useAuth";
 
 function About() {
-  const { loggedUser } = useContext(AuthContext);
+  const { loggedUser } = useAuth();
   return <h2>About Page {loggedUser && `Hello, ${loggedUser.firstName}`}</h2>;
 }
 

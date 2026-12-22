@@ -1,9 +1,8 @@
-import { useContext } from "react";
 import { NavLink } from "react-router";
-import AuthContext from "../../context/AuthContext";
+import useAuth from "../hooks/useAuth";
 
 function Navbar() {
-  const { loggedUser } = useContext(AuthContext);
+  const { loggedUser } = useAuth();
   return (
     <nav className="site-nav">
       <NavLink to="/">Home</NavLink>
