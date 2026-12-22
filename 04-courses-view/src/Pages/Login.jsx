@@ -1,15 +1,11 @@
 import { useState } from "react";
 import "./login.css";
 
-function Login() {
+function Login({ loggedUser, setLoggedUser }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [loggedUser, setLoggedUser] = useState(() => {
-    const savedUser = localStorage.getItem("userData");
-    return savedUser ? JSON.parse(savedUser) : null;
-  });
 
   function handleSubmit(e) {
     e.preventDefault();
