@@ -1,7 +1,7 @@
 import "./header.css";
 import Navbar from "./Navbar";
 
-function Header() {
+function Header({ loggedUser }) {
   return (
     <header className="site-header">
       <div>
@@ -10,7 +10,7 @@ function Header() {
         </a>
       </div>
 
-      <Navbar />
+      <Navbar loggedUser={loggedUser} />
     </header>
   );
 }

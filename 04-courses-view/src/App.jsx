@@ -21,7 +21,7 @@ function App() {
   return (
     <>
       <Routes>
-        <Route element={<MasterLayout />}>
+        <Route element={<MasterLayout loggedUser={loggedUser} />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About loggedUser={loggedUser} />} />
           <Route path="/courses" element={<Courses />} />
@@ -34,7 +34,7 @@ function App() {
             }
           />
         </Route>
-        <Route element={<SimpleLayout />}>
+        <Route element={<SimpleLayout loggedUser={loggedUser} />}>
           <Route path="/register" element={<Register />} />
           <Route path="*" element={<NotFound />} />
         </Route>

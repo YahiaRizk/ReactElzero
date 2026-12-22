@@ -1,10 +1,10 @@
 import { Outlet } from "react-router";
 import Header from "./Header";
 
-function MasterLayout() {
+function SimpleLayout({ setLoggedUser }) {
   return (
     <>
-      <Header />
+      <Header setLoggedUser={setLoggedUser} />
       <main>
         <Outlet />
       </main>
@@ -12,4 +12,4 @@ function MasterLayout() {
   );
 }
 
-export default MasterLayout;
+export default SimpleLayout;
