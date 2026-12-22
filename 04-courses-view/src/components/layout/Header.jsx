@@ -1,7 +1,8 @@
+import { useContext } from "react";
 import "./header.css";
 import Navbar from "./Navbar";
 
-function Header({ loggedUser }) {
+function Header() {
   return (
     <header className="site-header">
       <div>
@@ -10,7 +11,7 @@ function Header({ loggedUser }) {
         </a>
       </div>
 
-      <Navbar loggedUser={loggedUser} />
+      <Navbar />
     </header>
   );
 }
