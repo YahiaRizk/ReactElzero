@@ -1,8 +1,8 @@
 import { NavLink } from "react-router";
-import useAuth from "../hooks/useAuth";
+import useAuth from "../../hooks/useAuth";
 
 function Navbar() {
-  const { loggedUser } = useAuth();
+  const { loggedUser, logoutUser } = useAuth();
   return (
     <nav className="site-nav">
       <NavLink to="/">Home</NavLink>
@@ -10,7 +10,10 @@ function Navbar() {
       <NavLink to="/courses">Courses</NavLink>
       <NavLink to="/users">Users</NavLink>
       {loggedUser ? (
-        <span>Welcome, {loggedUser.firstName}</span>
+        <>
+          <span className="nav-user">Welcome, {loggedUser.firstName}</span>
+          <button onClick={logoutUser}>Logout</button>
+        </>
       ) : (
         <>
           <NavLink to="/login">Login</NavLink>

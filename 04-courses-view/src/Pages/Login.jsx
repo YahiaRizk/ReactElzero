@@ -1,14 +1,14 @@
 import { useState } from "react";
 import "./login.css";
 
-import useAuth from "../components/hooks/useAuth";
+import useAuth from "../hooks/useAuth";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { loggedUser, setLoggedUser } = useAuth();
+  const { loggedUser, loginUser } = useAuth();
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -32,19 +32,12 @@ function Login() {
           id: data.id,
           firstName: data.firstName,
         };
-        localStorage.setItem("userData", JSON.stringify(user));
-        setLoggedUser(user);
+        loginUser(user);
+        setUsername("");
+        setPassword("");
       })
       .catch((error) => setError(error.message))
       .finally(() => setIsLoading(false));
-  }
-
-  function logout() {
-    localStorage.removeItem("userData");
-    setUsername("");
-    setPassword("");
-    setError("");
-    setLoggedUser(null);
   }
 
   if (loggedUser) {
@@ -55,7 +48,6 @@ function Login() {
             <h1>Welcome Back {loggedUser.firstName}</h1>
             <p>You have been logged in</p>
           </div>
-          <button onClick={logout}>Logout</button>
         </div>
       </div>
     );

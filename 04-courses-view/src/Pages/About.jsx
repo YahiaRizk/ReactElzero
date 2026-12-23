@@ -1,4 +1,4 @@
-import useAuth from "../components/hooks/useAuth";
+import useAuth from "../hooks/useAuth";
 
 function About() {
   const { loggedUser } = useAuth();

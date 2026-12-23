@@ -38,6 +38,13 @@
   color: white;
 }
 
+.nav-user {
+  color: white;
+  font-weight: bold;
+  align-self: center;
+  margin: 0 15px;
+}
+
 @media (max-width: 600px) {
   .site-header {
     flex-direction: column;
