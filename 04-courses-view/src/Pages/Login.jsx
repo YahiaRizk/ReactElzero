@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./login.css";
 import { Navigate, useLocation } from "react-router";
 import useAuth from "../hooks/useAuth";
@@ -10,12 +10,20 @@ function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const { loggedUser, loginUser } = useAuth();
   const location = useLocation();
+  const usernameRef = useRef(null);
+  const passwordRef = useRef(null);
 
   function handleSubmit(e) {
     e.preventDefault();
     setError("");
-    if (username.trim() === "" || password.trim() === "") {
-      setError("Username and Password can't be empty.");
+    if (username.trim() === "") {
+      setError("Username can't be empty.");
+      usernameRef.current.focus();
+      return;
+    }
+    if (password.trim() === "") {
+      setError("Password can't be empty.");
+      passwordRef.current.focus();
       return;
     }
     setIsLoading(true);
@@ -61,6 +69,7 @@ function Login() {
             autoComplete="username"
             placeholder="Enter Your Username"
             value={username}
+            ref={usernameRef}
             onChange={(event) => setUsername(event.target.value)}
           />
         </div>
@@ -72,6 +81,7 @@ function Login() {
             autoComplete="current-password"
             placeholder="Enter Your Password"
             value={password}
+            ref={passwordRef}
             onChange={(event) => setPassword(event.target.value)}
           />
         </div>
