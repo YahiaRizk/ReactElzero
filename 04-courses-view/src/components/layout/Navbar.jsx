@@ -8,10 +8,11 @@ function Navbar() {
       <NavLink to="/">Home</NavLink>
       <NavLink to="/about">About</NavLink>
       <NavLink to="/courses">Courses</NavLink>
-      <NavLink to="/users">Users</NavLink>
+      {loggedUser && <NavLink to="/users">Users</NavLink>}
       {loggedUser ? (
         <>
-          <span className="nav-user">Welcome, {loggedUser.firstName}</span>
+          {/* <span className="nav-user">Welcome, {loggedUser.firstName}</span> */}
+          <NavLink to="/profile">Profile</NavLink>
           <button onClick={logoutUser}>Logout</button>
         </>
       ) : (

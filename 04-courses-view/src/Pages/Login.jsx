@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./login.css";
-
+import { Navigate } from "react-router";
 import useAuth from "../hooks/useAuth";
 
 function Login() {
@@ -41,16 +41,7 @@ function Login() {
   }
 
   if (loggedUser) {
-    return (
-      <div className="login-page">
-        <div className="login-form">
-          <div className="login-heading">
-            <h1>Welcome Back {loggedUser.firstName}</h1>
-            <p>You have been logged in</p>
-          </div>
-        </div>
-      </div>
-    );
+    return <Navigate to="/profile" replace />;
   }
 
   return (
