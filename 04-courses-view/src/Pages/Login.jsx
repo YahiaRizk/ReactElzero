@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./login.css";
-import { Navigate } from "react-router";
+import { Navigate, useLocation } from "react-router";
 import useAuth from "../hooks/useAuth";
 
 function Login() {
@@ -9,6 +9,7 @@ function Login() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { loggedUser, loginUser } = useAuth();
+  const location = useLocation();
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -41,7 +42,8 @@ function Login() {
   }
 
   if (loggedUser) {
-    return <Navigate to="/profile" replace />;
+    const destination = location.state?.from || "/profile";
+    return <Navigate to={destination} replace />;
   }
 
   return (
