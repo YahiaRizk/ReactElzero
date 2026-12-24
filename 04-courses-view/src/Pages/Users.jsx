@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./users.css";
 
 function Users() {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const headingRef = useRef(null);
 
   useEffect(() => {
     fetch("https://fooapi.com/api/users")
@@ -18,9 +19,15 @@ function Users() {
       .finally(() => setIsLoading(false));
   }, []);
 
+  function scrollToTop() {
+    headingRef.current.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
+
   return (
     <>
-      <h1>Users</h1>
+      <h1 ref={headingRef}>Users</h1>
 
       {isLoading && <p>Users Is Loading ...</p>}
 
@@ -48,6 +55,7 @@ function Users() {
             </dl>
           </article>
         ))}
+        <button onClick={scrollToTop}>Scroll to top</button>
       </div>
     </>
   );
